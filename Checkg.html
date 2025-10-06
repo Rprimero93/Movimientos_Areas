@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabla de Movimientos con Checkbox Persistente</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+        tr:hover {
+            background-color: #f1f8ff;
+        }
+        input[type="checkbox"] {
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+        .actions {
+            margin-top: 20px;
+            text-align: center;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 0 5px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .status {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #27ae60;
+            height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Lista de Movimientos</h1>
+        
+        <table id="movements-table">
+            <thead>
+                <tr>
+                    <th>Movimientos</th>
+                    <th>Check</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Subdirección Nacional De Gestión Corporativa</td>
+                    <td><input type="checkbox" id="movement-0"></td>
+                </tr>
+                <tr>
+                    <td>Subdirección Nacional de Servicios Académicos</td>
+                    <td><input type="checkbox" id="movement-1"></td>
+                </tr>
+                <tr>
+                    <td>Subdirección Academica</td>
+                    <td><input type="checkbox" id="movement-2"></td>
+                </tr>
+                <tr>
+                    <td>Teusaquillo</td>
+                    <td><input type="checkbox" id="movement-3"></td>
+                </tr>
+                <tr>
+                    <td>Juridica</td>
+                    <td><input type="checkbox" id="movement-4"></td>
+                </tr>
+                <tr>
+                    <td>Presupuesto</td>
+                    <td><input type="checkbox" id="movement-5"></td>
+                </tr>
+                <tr>
+                    <td>Gestion Documental</td>
+                    <td><input type="checkbox" id="movement-6"></td>
+                </tr>
+                <tr>
+                    <td>Talento Humano</td>
+                    <td><input type="checkbox" id="movement-7"></td>
+                </tr>
+                <tr>
+                    <td>Registro y Control</td>
+                    <td><input type="checkbox" id="movement-8"></td>
+                </tr>
+                <tr>
+                    <td>Investigaciones</td>
+                    <td><input type="checkbox" id="movement-9"></td>
+                </tr>
+                <tr>
+                    <td>Proyección Institucional</td>
+                    <td><input type="checkbox" id="movement-10"></td>
+                </tr>
+                <tr>
+                    <td>Internacionalización</td>
+                    <td><input type="checkbox" id="movement-11"></td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="actions">
+            <button onclick="selectAll()">Seleccionar todos</button>
+            <button onclick="deselectAll()">Deseleccionar todos</button>
+            <button onclick="saveSelections()">Guardar selecciones</button>
+        </div>
+        
+        <div class="status" id="status-message"></div>
+    </div>
+
+    <script>
+        // Datos de los movimientos para referencia
+        const movements = [
+            "Subdirección Nacional De Gestión Corporativa",
+            "Subdirección Nacional de Servicios Académicos",
+            "Subdirección Academica",
+            "Teusaquillo",
+            "Juridica",
+            "Presupuesto",
+            "Gestion Documental",
+            "Talento Humano",
+            "Registro y Control",
+            "Investigaciones",
+            "Proyección Institucional",
+            "Internacionalización"
+        ];
+
+        // Cargar selecciones guardadas al iniciar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSelections();
+        });
+
+        // Función para guardar las selecciones en localStorage
+        function saveSelections() {
+            const selections = {};
+            
+            movements.forEach((movement, index) => {
+                const checkbox = document.getElementById(`movement-${index}`);
+                selections[movement] = checkbox.checked;
+            });
+            
+            localStorage.setItem('movementSelections', JSON.stringify(selections));
+            showStatus('Selecciones guardadas correctamente');
+        }
+
+        // Función para cargar las selecciones desde localStorage
+        function loadSelections() {
+            const savedSelections = localStorage.getItem('movementSelections');
+            
+            if (savedSelections) {
+                const selections = JSON.parse(savedSelections);
+                
+                movements.forEach((movement, index) => {
+                    if (selections[movement]) {
+                        document.getElementById(`movement-${index}`).checked = true;
+                    }
+                });
+                
+                showStatus('Selecciones cargadas correctamente');
+            }
+        }
+
+        // Función para seleccionar todos los checkboxes
+        function selectAll() {
+            movements.forEach((movement, index) => {
+                document.getElementById(`movement-${index}`).checked = true;
+            });
+            showStatus('Todos seleccionados');
+        }
+
+        // Función para deseleccionar todos los checkboxes
+        function deselectAll() {
+            movements.forEach((movement, index) => {
+                document.getElementById(`movement-${index}`).checked = false;
+            });
+            showStatus('Todos deseleccionados');
+        }
+
+        // Función para mostrar mensajes de estado
+        function showStatus(message) {
+            const statusElement = document.getElementById('status-message');
+            statusElement.textContent = message;
+            
+            // Limpiar el mensaje después de 2 segundos
+            setTimeout(() => {
+                statusElement.textContent = '';
+            }, 2000);
+        }
+
+        // Guardar automáticamente cuando cambia cualquier checkbox
+        movements.forEach((movement, index) => {
+            document.getElementById(`movement-${index}`).addEventListener('change', saveSelections);
+        });
+    </script>
+</body>
+</html>
